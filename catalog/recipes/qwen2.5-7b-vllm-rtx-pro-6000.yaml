@@ -1,0 +1,55 @@
+apiVersion: pai/v1
+kind: DeploymentRecipe
+metadata:
+  id: qwen2.5-7b-vllm-rtx-pro-6000
+  name: Qwen2.5 7B Instruct on vLLM, 1x RTX PRO 6000 Blackwell
+  model: Qwen/Qwen2.5-7B-Instruct@main
+spec:
+  runtime:
+    engine: vllm
+    version: "0.10.1"
+  hardware:
+    vendor: nvidia
+    gpu_model: NVIDIA RTX PRO 6000 Blackwell
+    gpu_count: 1
+    gpu_memory_gb: 96
+  deployment:
+    quantization: bf16
+    tensor_parallel_size: 1
+    pipeline_parallel_size: 1
+    max_model_len: 32768
+    gpu_memory_utilization: 0.90
+    max_num_seqs: 64
+  container:
+    image: vllm/vllm-openai:v0.10.1
+    env: {}
+  command:
+    - "--model"
+    - "Qwen/Qwen2.5-7B-Instruct"
+    - "--revision"
+    - "main"
+    - "--served-model-name"
+    - "qwen2.5-7b-instruct"
+    - "--dtype"
+    - "bfloat16"
+    - "--tensor-parallel-size"
+    - "1"
+    - "--max-model-len"
+    - "32768"
+    - "--gpu-memory-utilization"
+    - "0.90"
+    - "--max-num-seqs"
+    - "64"
+    - "--host"
+    - "0.0.0.0"
+    - "--port"
+    - "8000"
+  validation:
+    status: expected_compatible
+    evidence: null
+  limitations:
+    - Not executed by this catalogue. expected_compatible reflects published runtime and GPU support, not a measured result.
+    - No throughput, latency, or memory measurement is included.
+    - gpu_memory_utilization 0.90 leaves KV-cache headroom; validate under real traffic before production use.
+  performance_references:
+    - bench_5f2c9d8e7a614b3c9f0e1d2c3b4a5968

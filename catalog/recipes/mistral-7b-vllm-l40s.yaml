@@ -1,0 +1,54 @@
+apiVersion: pai/v1
+kind: DeploymentRecipe
+metadata:
+  id: mistral-7b-vllm-l40s
+  name: Mistral 7B Instruct v0.3 on vLLM, 1x L40S
+  model: mistralai/Mistral-7B-Instruct-v0.3@main
+spec:
+  runtime:
+    engine: vllm
+    version: "0.10.1"
+  hardware:
+    vendor: nvidia
+    gpu_model: NVIDIA L40S
+    gpu_count: 1
+    gpu_memory_gb: 48
+  deployment:
+    quantization: bf16
+    tensor_parallel_size: 1
+    pipeline_parallel_size: 1
+    max_model_len: 32768
+    gpu_memory_utilization: 0.90
+    max_num_seqs: 64
+  container:
+    image: vllm/vllm-openai:v0.10.1
+    env: {}
+  command:
+    - "--model"
+    - "mistralai/Mistral-7B-Instruct-v0.3"
+    - "--revision"
+    - "main"
+    - "--served-model-name"
+    - "mistral-7b-instruct-v0.3"
+    - "--dtype"
+    - "bfloat16"
+    - "--tensor-parallel-size"
+    - "1"
+    - "--max-model-len"
+    - "32768"
+    - "--gpu-memory-utilization"
+    - "0.90"
+    - "--max-num-seqs"
+    - "64"
+    - "--host"
+    - "0.0.0.0"
+    - "--port"
+    - "8000"
+  validation:
+    status: untested
+    evidence: null
+  limitations:
+    - The catalogue has not executed this recipe on an L40S.
+    - The 32,768-token context consumes substantial KV cache; lower max_num_seqs if memory pressure appears.
+    - No performance values are asserted.
+  performance_references: []

@@ -1,0 +1,30 @@
+apiVersion: pai/v1
+kind: PerformanceReference
+metadata:
+  id: bench_5f2c9d8e7a614b3c9f0e1d2c3b4a5968
+  name: Qwen2.5 7B vLLM sizing placeholder (no metric values)
+spec:
+  recipe_id: qwen2.5-7b-vllm-rtx-pro-6000
+  measurement_type: estimated
+  conditions:
+    model_revision: main
+    runtime_version: "0.10.1"
+    gpu_model: NVIDIA RTX PRO 6000 Blackwell
+    gpu_count: 1
+    quantization: bf16
+    context_length: 32768
+    concurrency: 16
+    input_tokens: 512
+    output_tokens: 256
+    workload_profile: concurrent-chat
+  metrics:
+    output_tokens_per_second: null
+    ttft_p50_seconds: null
+    ttft_p95_seconds: null
+    e2e_latency_p95_seconds: null
+    requests_per_second: null
+  assumptions:
+    - No throughput, latency, or request-rate value is asserted by this record.
+    - Any later estimate must state tokenizer, warm-up, precision, measurement tool, and workload assumptions.
+  source: null
+  notes: Placeholder reference that demonstrates the record shape without inventing performance values. It is not a performance claim.

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:inference-model-catalog:model:0.1.0",
+  "title": "Inference Model",
+  "description": "A real model that can be served by a catalogue deployment recipe. Model records describe the upstream artifact, not a deployment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {
+      "const": "pai/v1"
+    },
+    "kind": {
+      "const": "Model"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "publisher"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical model reference: <publisher>/<model>@<revision>.",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "revision",
+        "architecture",
+        "parameter_count",
+        "expert_count",
+        "context_length",
+        "license",
+        "supported_quantizations",
+        "required_runtime_features",
+        "notes"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Upstream model page. The catalogue does not download model weights.",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "architecture": {
+          "type": "string",
+          "enum": ["transformer", "mixture-of-experts", "state-space", "hybrid"]
+        },
+        "parameter_count": {
+          "type": "integer",
+          "description": "Total parameters, rounded to the publisher's published scale when an exact count is unavailable.",
+          "minimum": 1
+        },
+        "expert_count": {
+          "type": ["integer", "null"],
+          "description": "Number of experts for mixture-of-experts models; null for dense models.",
+          "minimum": 1
+        },
+        "context_length": {
+          "type": "integer",
+          "description": "Native maximum context length in tokens.",
+          "minimum": 1
+        },
+        "license": {
+          "type": "string",
+          "description": "Lowercase licence identifier, for example apache-2.0 or llama3.1.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9.+-]*$"
+        },
+        "supported_quantizations": {
+          "type": "array",
+          "description": "Quantization formats the catalogue is willing to consider for recipes of this model. This is not a vendor support guarantee.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["fp32", "fp16", "bf16", "fp8", "int8", "int4", "awq", "gptq", "gguf"]
+          }
+        },
+        "required_runtime_features": {
+          "type": "array",
+          "description": "Serving features a compatible runtime must provide.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "architecture": {
+                "const": "mixture-of-experts"
+              }
+            },
+            "required": ["architecture"]
+          }
+        },
+        "required": ["spec"]
+      },
+      "then": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "expert_count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": ["expert_count"]
+          }
+        }
+      }
+    }
+  ]
+}

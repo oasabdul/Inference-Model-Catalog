@@ -1,0 +1,24 @@
+apiVersion: pai/v1
+kind: Model
+metadata:
+  id: Qwen/Qwen2.5-7B-Instruct@main
+  name: Qwen2.5 7B Instruct
+  publisher: Qwen
+spec:
+  source: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+  revision: main
+  architecture: transformer
+  parameter_count: 7610000000
+  expert_count: null
+  context_length: 32768
+  license: apache-2.0
+  supported_quantizations:
+    - bf16
+    - fp16
+  required_runtime_features:
+    - tensor-parallel
+    - openai-api
+  notes:
+    - Parameter count is rounded to the publisher's 7.6B class.
+    - Native context is 32,768 tokens; longer contexts require documented RoPE scaling.
+    - No model files are downloaded or inspected by this catalogue.

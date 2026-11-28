@@ -1,0 +1,25 @@
+apiVersion: pai/v1
+kind: Model
+metadata:
+  id: meta-llama/Llama-3.3-70B-Instruct@main
+  name: Llama 3.3 70B Instruct
+  publisher: meta-llama
+spec:
+  source: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
+  revision: main
+  architecture: transformer
+  parameter_count: 70600000000
+  expert_count: null
+  context_length: 131072
+  license: llama3.3
+  supported_quantizations:
+    - bf16
+    - fp16
+  required_runtime_features:
+    - tensor-parallel
+    - pipeline-parallel
+    - openai-api
+  notes:
+    - Parameter count is rounded to the publisher's 70B class.
+    - Access is gated on Hugging Face; users must accept the publisher's licence.
+    - No seed recipe is provided for this model in version 0.1.0.

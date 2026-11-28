@@ -1,0 +1,24 @@
+apiVersion: pai/v1
+kind: Model
+metadata:
+  id: google/gemma-2-9b-it@main
+  name: Gemma 2 9B IT
+  publisher: google
+spec:
+  source: https://huggingface.co/google/gemma-2-9b-it
+  revision: main
+  architecture: transformer
+  parameter_count: 9240000000
+  expert_count: null
+  context_length: 8192
+  license: gemma
+  supported_quantizations:
+    - bf16
+    - fp16
+  required_runtime_features:
+    - tensor-parallel
+    - openai-api
+  notes:
+    - Parameter count is rounded to the publisher's 9B class.
+    - Access is gated on Hugging Face; users must accept the Gemma Terms of Use.
+    - No seed recipe is provided for this model in version 0.1.0.

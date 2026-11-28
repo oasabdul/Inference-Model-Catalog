@@ -1,0 +1,47 @@
+apiVersion: pai/v1
+kind: DeploymentRecipe
+metadata:
+  id: qwen2.5-coder-7b-sglang-2x-rtx-4090
+  name: Qwen2.5 Coder 7B Instruct on SGLang, 2x RTX 4090
+  model: Qwen/Qwen2.5-Coder-7B-Instruct@main
+spec:
+  runtime:
+    engine: sglang
+    version: "0.4.9"
+  hardware:
+    vendor: nvidia
+    gpu_model: NVIDIA GeForce RTX 4090
+    gpu_count: 2
+    gpu_memory_gb: 24
+  deployment:
+    quantization: bf16
+    tensor_parallel_size: 2
+    pipeline_parallel_size: 1
+    max_model_len: 16384
+    gpu_memory_utilization: 0.85
+    max_num_seqs: 32
+  container:
+    image: lmsysorg/sglang:v0.4.9
+    env: {}
+  command:
+    - "--model-path"
+    - "Qwen/Qwen2.5-Coder-7B-Instruct"
+    - "--tp-size"
+    - "2"
+    - "--context-length"
+    - "16384"
+    - "--mem-fraction-static"
+    - "0.85"
+    - "--host"
+    - "0.0.0.0"
+    - "--port"
+    - "30000"
+  validation:
+    status: expected_compatible
+    evidence: null
+  limitations:
+    - Not executed by this catalogue. expected_compatible reflects published runtime capability, not a measured result.
+    - SGLang uses mem-fraction-static rather than vLLM's gpu_memory_utilization; the deployment field mirrors the command value.
+    - Consumer RTX 4090 cards are not certified for datacenter use; cooling and power delivery are operator responsibilities.
+    - No performance values are asserted.
+  performance_references: []

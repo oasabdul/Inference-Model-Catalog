@@ -1,0 +1,33 @@
+apiVersion: pai/v1
+kind: DeploymentRecipe
+metadata:
+  id: qwen-qwen2.5-7b-instruct-vllm-single-gpu
+  name: Qwen2.5 7B Instruct on vLLM, single GPU (template)
+  model: Qwen/Qwen2.5-7B-Instruct@main
+spec:
+  runtime:
+    engine: vllm
+    version: TODO
+  hardware:
+    vendor: nvidia
+    gpu_model: TODO GPU MODEL
+    gpu_count: 1
+    gpu_memory_gb: 24
+  deployment:
+    quantization: bf16
+    tensor_parallel_size: 1
+    pipeline_parallel_size: 1
+    max_model_len: 32768
+    gpu_memory_utilization: 0.9
+    max_num_seqs: 64
+  container:
+    image: TODO CONTAINER IMAGE
+    env: {}
+  command: []
+  validation:
+    status: untested
+    evidence: null
+  limitations:
+  - 'Generated template: replace every TODO, verify on real hardware, and attach reproducible evidence
+    before claiming compatibility.'
+  performance_references: []

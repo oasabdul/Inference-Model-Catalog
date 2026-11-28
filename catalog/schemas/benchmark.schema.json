@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:inference-model-catalog:performance-reference:0.1.0",
+  "title": "Performance Reference",
+  "description": "A performance measurement or an explicitly estimated reference for a recipe. Measured records require a source and at least one numeric metric.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {
+      "const": "pai/v1"
+    },
+    "kind": {
+      "const": "PerformanceReference"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^bench_[0-9a-f]{32}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipe_id",
+        "measurement_type",
+        "conditions",
+        "metrics",
+        "source",
+        "notes"
+      ],
+      "properties": {
+        "recipe_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,62}[a-z0-9]$"
+        },
+        "measurement_type": {
+          "type": "string",
+          "enum": ["measured", "estimated"]
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model_revision",
+            "runtime_version",
+            "gpu_model",
+            "gpu_count",
+            "quantization",
+            "context_length",
+            "concurrency",
+            "input_tokens",
+            "output_tokens",
+            "workload_profile"
+          ],
+          "properties": {
+            "model_revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "runtime_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$"
+            },
+            "gpu_model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "gpu_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "quantization": {
+              "type": "string",
+              "enum": ["fp32", "fp16", "bf16", "fp8", "int8", "int4", "awq", "gptq", "gguf"]
+            },
+            "context_length": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "concurrency": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "input_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "workload_profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "output_tokens_per_second": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "ttft_p50_seconds": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "ttft_p95_seconds": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "e2e_latency_p95_seconds": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "requests_per_second": {
+              "type": ["number", "null"],
+              "minimum": 0
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "source": {
+          "type": ["string", "null"],
+          "maxLength": 2000
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "measurement_type": {
+                "const": "measured"
+              }
+            },
+            "required": ["measurement_type"]
+          }
+        },
+        "required": ["spec"]
+      },
+      "then": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 3
+              },
+              "metrics": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "output_tokens_per_second": {
+                        "type": "number"
+                      }
+                    },
+                    "required": ["output_tokens_per_second"]
+                  },
+                  {
+                    "properties": {
+                      "ttft_p50_seconds": {
+                        "type": "number"
+                      }
+                    },
+                    "required": ["ttft_p50_seconds"]
+                  },
+                  {
+                    "properties": {
+                      "ttft_p95_seconds": {
+                        "type": "number"
+                      }
+                    },
+                    "required": ["ttft_p95_seconds"]
+                  },
+                  {
+                    "properties": {
+                      "e2e_latency_p95_seconds": {
+                        "type": "number"
+                      }
+                    },
+                    "required": ["e2e_latency_p95_seconds"]
+                  },
+                  {
+                    "properties": {
+                      "requests_per_second": {
+                        "type": "number"
+                      }
+                    },
+                    "required": ["requests_per_second"]
+                  }
+                ]
+              }
+            },
+            "required": ["source", "metrics"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "measurement_type": {
+                "const": "estimated"
+              }
+            },
+            "required": ["measurement_type"]
+          }
+        },
+        "required": ["spec"]
+      },
+      "then": {
+        "properties": {
+          "spec": {
+            "required": ["assumptions"],
+            "properties": {
+              "assumptions": {
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

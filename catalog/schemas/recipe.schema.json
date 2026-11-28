@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:inference-model-catalog:recipe:0.1.0",
+  "title": "Deployment Recipe",
+  "description": "A reproducible deployment shape for one model on one hardware class. A recipe is not evidence of compatibility unless validation.status is confirmed_tested.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {
+      "const": "pai/v1"
+    },
+    "kind": {
+      "const": "DeploymentRecipe"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "model"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,62}[a-z0-9]$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "model": {
+          "type": "string",
+          "description": "Canonical model reference. Must resolve to a Model record in the same catalogue.",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "hardware",
+        "deployment",
+        "container",
+        "command",
+        "validation",
+        "limitations",
+        "performance_references"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["engine", "version"],
+          "properties": {
+            "engine": {
+              "type": "string",
+              "enum": ["vllm", "sglang", "triton", "llama.cpp", "tensorrt-llm", "dynamo"]
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$"
+            }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["vendor", "gpu_model", "gpu_count", "gpu_memory_gb"],
+          "properties": {
+            "vendor": {
+              "type": "string",
+              "enum": ["nvidia", "amd", "intel", "other"]
+            },
+            "gpu_model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "gpu_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "gpu_memory_gb": {
+              "type": "number",
+              "description": "Memory per GPU in decimal gigabytes.",
+              "exclusiveMinimum": 0,
+              "maximum": 2048
+            }
+          }
+        },
+        "deployment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quantization",
+            "tensor_parallel_size",
+            "pipeline_parallel_size",
+            "max_model_len",
+            "gpu_memory_utilization",
+            "max_num_seqs"
+          ],
+          "properties": {
+            "quantization": {
+              "type": "string",
+              "enum": ["fp32", "fp16", "bf16", "fp8", "int8", "int4", "awq", "gptq", "gguf"]
+            },
+            "tensor_parallel_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "pipeline_parallel_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "max_model_len": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gpu_memory_utilization": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "max_num_seqs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "container": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["image", "env"],
+          "properties": {
+            "image": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "env": {
+              "type": "object",
+              "description": "Non-secret environment values. Use ${VAR} placeholders for secrets supplied at deploy time.",
+              "propertyNames": {
+                "pattern": "^[A-Z_][A-Z0-9_]*$"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["confirmed_tested", "expected_compatible", "untested", "known_incompatible"]
+            },
+            "evidence": {
+              "type": ["string", "null"],
+              "maxLength": 2000
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "performance_references": {
+          "type": "array",
+          "description": "Performance reference IDs attached to this recipe. Every ID must resolve in the same catalogue.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^bench_[0-9a-f]{32}$"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "validation": {
+                "properties": {
+                  "status": {
+                    "const": "confirmed_tested"
+                  }
+                },
+                "required": ["status"]
+              }
+            },
+            "required": ["validation"]
+          }
+        },
+        "required": ["spec"]
+      },
+      "then": {
+        "properties": {
+          "spec": {
+            "properties": {
+              "validation": {
+                "properties": {
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 10
+                  }
+                },
+                "required": ["evidence"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

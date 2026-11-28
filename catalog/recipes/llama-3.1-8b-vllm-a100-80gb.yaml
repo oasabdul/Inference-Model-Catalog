@@ -1,0 +1,54 @@
+apiVersion: pai/v1
+kind: DeploymentRecipe
+metadata:
+  id: llama-3.1-8b-vllm-a100-80gb
+  name: Llama 3.1 8B Instruct on vLLM, 1x A100 80GB
+  model: meta-llama/Llama-3.1-8B-Instruct@main
+spec:
+  runtime:
+    engine: vllm
+    version: "0.10.1"
+  hardware:
+    vendor: nvidia
+    gpu_model: NVIDIA A100-SXM4-80GB
+    gpu_count: 1
+    gpu_memory_gb: 80
+  deployment:
+    quantization: bf16
+    tensor_parallel_size: 1
+    pipeline_parallel_size: 1
+    max_model_len: 32768
+    gpu_memory_utilization: 0.90
+    max_num_seqs: 64
+  container:
+    image: vllm/vllm-openai:v0.10.1
+    env: {}
+  command:
+    - "--model"
+    - "meta-llama/Llama-3.1-8B-Instruct"
+    - "--revision"
+    - "main"
+    - "--served-model-name"
+    - "llama-3.1-8b-instruct"
+    - "--dtype"
+    - "bfloat16"
+    - "--tensor-parallel-size"
+    - "1"
+    - "--max-model-len"
+    - "32768"
+    - "--gpu-memory-utilization"
+    - "0.90"
+    - "--max-num-seqs"
+    - "64"
+    - "--host"
+    - "0.0.0.0"
+    - "--port"
+    - "8000"
+  validation:
+    status: untested
+    evidence: null
+  limitations:
+    - The catalogue has not executed this recipe on an A100.
+    - max_model_len is deliberately 32,768 rather than the model's native 131,072 to keep KV-cache sizing conservative.
+    - Model access is gated; the operator must accept Meta's licence before downloading weights.
+  performance_references: []

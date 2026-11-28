@@ -1,0 +1,24 @@
+apiVersion: pai/v1
+kind: Model
+metadata:
+  id: meta-llama/Llama-3.1-8B-Instruct@main
+  name: Llama 3.1 8B Instruct
+  publisher: meta-llama
+spec:
+  source: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+  revision: main
+  architecture: transformer
+  parameter_count: 8030000000
+  expert_count: null
+  context_length: 131072
+  license: llama3.1
+  supported_quantizations:
+    - bf16
+    - fp16
+  required_runtime_features:
+    - tensor-parallel
+    - openai-api
+  notes:
+    - Parameter count is rounded to the publisher's 8B class.
+    - Access is gated on Hugging Face; users must accept the publisher's licence.
+    - Deployment recipes intentionally use a smaller max_model_len than the native context.

@@ -1,0 +1,30 @@
+apiVersion: pai/v1
+kind: PerformanceReference
+metadata:
+  id: bench_0123456789abcdef0123456789abcdef
+  name: Example estimated reference (no values asserted)
+spec:
+  recipe_id: qwen2.5-7b-vllm-rtx-pro-6000
+  measurement_type: estimated
+  conditions:
+    model_revision: main
+    runtime_version: "0.10.1"
+    gpu_model: NVIDIA RTX PRO 6000 Blackwell
+    gpu_count: 1
+    quantization: bf16
+    context_length: 32768
+    concurrency: 16
+    input_tokens: 512
+    output_tokens: 256
+    workload_profile: concurrent-chat
+  metrics:
+    output_tokens_per_second: null
+    ttft_p50_seconds: null
+    ttft_p95_seconds: null
+    e2e_latency_p95_seconds: null
+    requests_per_second: null
+  assumptions:
+    - No metric value is asserted by this example.
+    - A real estimate would need tool, tokenizer, precision, warm-up, and workload details.
+  source: null
+  notes: Example only. This is not a performance claim and is not part of the seed catalogue.

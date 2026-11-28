@@ -72,7 +72,7 @@ CLI commands by default. `model-catalog index` builds it for other consumers and
 Start:
 
 ```bash
-model-catalog serve --host 127.0.0.1 --port 8080
+model-catalog serve --host 127.0.0.1 --port 8082
 # optionally: --database /var/lib/model-catalog/index.sqlite3
 ```
 
@@ -109,7 +109,7 @@ ready.
 Model ids contain `/` and `@`; use the full path:
 
 ```bash
-curl "http://127.0.0.1:8080/v1/models/Qwen/Qwen2.5-7B-Instruct@main"
+curl "http://127.0.0.1:8082/v1/models/Qwen/Qwen2.5-7B-Instruct@main"
 ```
 
 Response contains `model` (summary), `record` (raw catalogue record), and `recipes`.
@@ -120,15 +120,15 @@ Returns all recipe summaries. `GET /v1/recipes/{recipe_id}` adds the raw record,
 summary, and raw performance references.
 
 ```bash
-curl "http://127.0.0.1:8080/v1/recipes/qwen2.5-7b-vllm-rtx-pro-6000"
+curl "http://127.0.0.1:8082/v1/recipes/qwen2.5-7b-vllm-rtx-pro-6000"
 ```
 
 ### `GET /v1/search`
 
 ```bash
-curl "http://127.0.0.1:8080/v1/search?model=qwen&runtime=vllm"
-curl "http://127.0.0.1:8080/v1/search?gpu=4090&gpu_count=2&status=expected_compatible"
-curl "http://127.0.0.1:8080/v1/search?context=32768"
+curl "http://127.0.0.1:8082/v1/search?model=qwen&runtime=vllm"
+curl "http://127.0.0.1:8082/v1/search?gpu=4090&gpu_count=2&status=expected_compatible"
+curl "http://127.0.0.1:8082/v1/search?context=32768"
 ```
 
 Query parameters: `model`, `gpu`, `gpu_count`, `runtime`, `quantization`, `context`,

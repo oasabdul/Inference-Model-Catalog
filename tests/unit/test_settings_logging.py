@@ -35,7 +35,7 @@ def test_defaults(tmp_path: Path) -> None:
     settings = Settings.from_cli(catalog)
     assert settings.catalog_dir == catalog.resolve()
     assert settings.host == "127.0.0.1"
-    assert settings.port == 8080
+    assert settings.port == 8082
     assert settings.log_level == "info"
     assert settings.log_format == "json"
     assert settings.max_body_bytes == 1_048_576

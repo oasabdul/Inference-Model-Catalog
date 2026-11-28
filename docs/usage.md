@@ -126,7 +126,7 @@ The index is a rebuildable optimization. Remove it safely at any time.
 
 ```bash
 model-catalog serve
-model-catalog serve --host 0.0.0.0 --port 8080
+model-catalog serve --host 0.0.0.0 --port 8082
 model-catalog serve --database /var/lib/model-catalog/index.sqlite3
 ```
 

@@ -76,7 +76,7 @@ class Settings:
     catalog_dir: Path
     database: Path
     host: str = "127.0.0.1"
-    port: int = 8080
+    port: int = 8082
     log_level: str = "info"
     log_format: str = "json"
     max_body_bytes: int = 1_048_576
@@ -98,7 +98,7 @@ class Settings:
             catalog_dir = resolved
 
         host = _env_value("CATALOG_HOST") or "127.0.0.1"
-        port = _env_int("CATALOG_PORT", 8080)
+        port = _env_int("CATALOG_PORT", 8082)
         if not 1 <= port <= 65535:
             raise ConfigurationError("CATALOG_PORT must be between 1 and 65535")
 

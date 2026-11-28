@@ -80,9 +80,9 @@ uv run model-catalog show "Qwen/Qwen2.5-7B-Instruct@main"
 Serve the read-only API:
 
 ```bash
-uv run model-catalog serve --host 127.0.0.1 --port 8080
-curl http://127.0.0.1:8080/health
-curl "http://127.0.0.1:8080/v1/search?runtime=vllm&status=expected_compatible"
+uv run model-catalog serve --host 127.0.0.1 --port 8082
+curl http://127.0.0.1:8082/health
+curl "http://127.0.0.1:8082/v1/search?runtime=vllm&status=expected_compatible"
 ```
 
 ## Installation
@@ -116,7 +116,7 @@ defaults. There is no service-level YAML app config; the catalogue itself is YAM
 | `CATALOG_DIR` | `./catalog`, then checkout `catalog/` | Catalogue directory |
 | `CATALOG_DATABASE` | `<catalog>/.index/catalog.sqlite3` | SQLite index path; optional for `serve` |
 | `CATALOG_HOST` | `127.0.0.1` | API bind address |
-| `CATALOG_PORT` | `8080` | API bind port |
+| `CATALOG_PORT` | `8082` | API bind port |
 | `CATALOG_LOG_LEVEL` | `info` (fallback `PAI_LOG_LEVEL`) | `debug`, `info`, `warning`, `error` |
 | `CATALOG_LOG_FORMAT` | `json` (fallback `PAI_LOG_FORMAT`) | `json` or `text` |
 | `CATALOG_MAX_BODY_BYTES` | `1048576` | Reject request bodies larger than this |
@@ -189,7 +189,7 @@ Errors use the collection envelope:
 Model ids contain slashes; send the full path unescaped:
 
 ```bash
-curl "http://127.0.0.1:8080/v1/models/Qwen/Qwen2.5-7B-Instruct@main"
+curl "http://127.0.0.1:8082/v1/models/Qwen/Qwen2.5-7B-Instruct@main"
 ```
 
 See [docs/search-api.md](docs/search-api.md). Interactive docs are at `/docs`.

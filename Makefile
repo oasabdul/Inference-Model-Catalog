@@ -17,7 +17,7 @@ help:
 	@echo "  check       lint + typecheck + test + validate + build"
 	@echo "  clean       Remove build/test caches (keeps .venv)"
 	@echo "  distclean   Remove build caches and .venv"
-	@echo "  api         Serve the read-only API on localhost:8080"
+	@echo "  api         Serve the read-only API on localhost:8082"
 
 install:
 	uv venv
@@ -59,4 +59,4 @@ distclean: clean
 	rm -rf .venv
 
 api:
-	uv run model-catalog serve --host 127.0.0.1 --port 8080
+	uv run model-catalog serve --host 127.0.0.1 --port 8082

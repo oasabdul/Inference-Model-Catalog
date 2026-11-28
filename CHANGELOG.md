@@ -11,6 +11,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The read-only API defaults to port `8082` for consistency with the collection's
+  gateway (`8080`), metering (`8081`), and security (`8443`) services.
 - Python package `inference_model_catalog` and `model-catalog` CLI (Typer) at version
   0.1.0.
 - JSON Schema Draft 2020-12 contracts for models, deployment recipes, and performance

@@ -49,7 +49,7 @@ the API searches the validated in-memory catalogue, and `/ready` reports
 | Variable | CLI flag | Default | Constraint |
 |---|---|---|---|
 | `CATALOG_HOST` | `--host` | `127.0.0.1` | Bind address |
-| `CATALOG_PORT` | `--port` | `8080` | 1–65535 |
+| `CATALOG_PORT` | `--port` | `8082` | 1–65535 |
 | `CATALOG_MAX_BODY_BYTES` | — | `1048576` | Positive integer |
 | `CATALOG_TIMEOUT_KEEP_ALIVE_SECONDS` | — | `5` | Positive integer |
 | `CATALOG_GRACEFUL_SHUTDOWN_SECONDS` | — | `10` | Positive integer |

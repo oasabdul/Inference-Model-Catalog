@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `model-catalog stats [--json]` for record counts, validation-status, runtime-engine,
+  GPU-model, and quantization distributions, plus measured/estimated performance reference
+  counts and recipe measured-performance coverage. The command validates the catalogue
+  first and emits deterministic text or JSON output.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

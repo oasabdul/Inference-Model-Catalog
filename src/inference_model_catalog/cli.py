@@ -38,6 +38,7 @@ from .search import (
     search_catalog,
 )
 from .settings import Settings, database_from_environment
+from .stats import CatalogStatistics, build_statistics
 from .template import generate_recipe_template
 from .validation import validate_catalog, validate_path
 
@@ -82,6 +83,43 @@ def _print_issues(report: ValidationReport) -> None:
             typer.echo(f"  {issue.display()}", err=True)
         if len(report.warnings) > 20:
             typer.echo(f"  ... {len(report.warnings) - 20} more warning(s)", err=True)
+
+
+def _print_statistics(statistics: CatalogStatistics) -> None:
+    console = _console()
+    console.print(f"Catalogue: {statistics.catalog}")
+    console.print(
+        f"Models: {statistics.counts['models']}"
+        f"  Recipes: {statistics.counts['recipes']}"
+        f"  Performance references: {statistics.counts['performance_references']}"
+    )
+    sections = (
+        ("Validation status", statistics.validation_status),
+        ("Runtime engines", statistics.runtime_engine),
+        ("GPU models", statistics.gpu_model),
+        ("Quantization", statistics.quantization),
+        (
+            "Performance references by measurement type",
+            statistics.performance_reference_measurement_type,
+        ),
+    )
+    for title, values in sections:
+        console.print("")
+        console.print(f"{title}:")
+        if not values:
+            console.print("  (none)")
+            continue
+        for name, count in values.items():
+            console.print(f"  {name}: {count}")
+    console.print("")
+    console.print(
+        "Recipes with measured performance:"
+        f" {statistics.recipes_with_measured_performance}"
+    )
+    console.print(
+        "Recipes without measured performance:"
+        f" {statistics.recipes_without_measured_performance}"
+    )
 
 
 def _require_catalog(settings: Settings) -> Catalog:
@@ -331,6 +369,21 @@ def validate_command(
 
     if not report.valid:
         raise typer.Exit(1)
+
+
+@app.command("stats")
+def stats_command(
+    ctx: typer.Context,
+    json_output: bool = typer.Option(False, "--json", help="Print machine-readable JSON."),
+) -> None:
+    """Summarize catalogue counts and distributions."""
+
+    catalog = _require_catalog(_settings(ctx))
+    statistics = build_statistics(catalog)
+    if json_output:
+        _echo_json(statistics.to_dict())
+        return
+    _print_statistics(statistics)
 
 
 @app.command("export")

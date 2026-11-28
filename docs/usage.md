@@ -86,6 +86,97 @@ model-catalog validate --json
 The JSON report contains `valid`, `scope`, `catalog`, `files_checked`, `counts`,
 `compatibility`, `errors`, and `warnings`. Errors exit nonzero; warnings do not.
 
+## `stats`
+
+Summarizes the validated catalogue without a database or API:
+
+```bash
+model-catalog stats
+model-catalog stats --json
+```
+
+Text output groups the counts and distributions:
+
+```text
+Catalogue: /srv/catalog
+Models: 6  Recipes: 4  Performance references: 1
+
+Validation status:
+  confirmed_tested: 0
+  expected_compatible: 2
+  known_incompatible: 0
+  untested: 2
+
+Runtime engines:
+  sglang: 1
+  vllm: 3
+
+GPU models:
+  NVIDIA A100-SXM4-80GB: 1
+  NVIDIA GeForce RTX 4090: 1
+  NVIDIA L40S: 1
+  NVIDIA RTX PRO 6000 Blackwell: 1
+
+Quantization:
+  bf16: 4
+
+Performance references by measurement type:
+  measured: 0
+  estimated: 1
+
+Recipes with measured performance: 0
+Recipes without measured performance: 4
+```
+
+JSON output has the same data:
+
+```json
+{
+  "catalog": "/srv/catalog",
+  "counts": {
+    "models": 6,
+    "recipes": 4,
+    "performance_references": 1
+  },
+  "validation_status": {
+    "confirmed_tested": 0,
+    "expected_compatible": 2,
+    "known_incompatible": 0,
+    "untested": 2
+  },
+  "runtime_engine": {
+    "sglang": 1,
+    "vllm": 3
+  },
+  "gpu_model": {
+    "NVIDIA A100-SXM4-80GB": 1,
+    "NVIDIA GeForce RTX 4090": 1,
+    "NVIDIA L40S": 1,
+    "NVIDIA RTX PRO 6000 Blackwell": 1
+  },
+  "quantization": {
+    "bf16": 4
+  },
+  "performance_references": {
+    "measured": 0,
+    "estimated": 1
+  },
+  "recipes": {
+    "with_measured_performance": 0,
+    "without_measured_performance": 4
+  }
+}
+```
+
+- Validation statuses always include all four documented values, sorted by name.
+- Runtime engines, GPU models, and quantizations include observed values only, sorted by
+  name.
+- Performance references are counted by `spec.measurement_type`.
+- A recipe counts as having measured performance only when an attached measured reference
+  has at least one numeric metric, matching `search` and `show`.
+- The catalogue is validated first; an invalid catalogue exits `1` with the same error
+  report as `validate`.
+
 ## `export`
 
 ```bash

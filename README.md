@@ -31,6 +31,9 @@ performance reference whose metric values are all `null`. The seed has **no**
 - Search by model text, GPU text, exact GPU count, runtime, quantization, minimum context,
   validation status, and combinations of those filters.
 - Export of the complete catalogue as one YAML or JSON document.
+- Catalogue statistics for record counts, validation-status, runtime-engine, GPU-model,
+  and quantization distributions, plus measured/estimated performance reference and recipe
+  coverage.
 - Read-only FastAPI API with `/health`, `/ready`, `/v1/models`, `/v1/recipes`,
   `/v1/search`, JSON error envelopes, request ids, body limits, and graceful shutdown.
 - Schema-valid recipe template generator that always emits `validation.status: untested`
@@ -134,6 +137,7 @@ model-catalog search [--model TEXT] [--gpu TEXT] [--gpu-count N] [--runtime ENGI
                      [--quantization Q] [--context N] [--status STATUS] [--json]
 model-catalog show MODEL_ID [--json]
 model-catalog validate [PATH] [--json]
+model-catalog stats [--json]
 model-catalog export --format yaml|json --output FILE
 model-catalog index [--database PATH]
 model-catalog serve [--host HOST] [--port PORT] [--database PATH]
@@ -151,6 +155,7 @@ Examples:
 ```bash
 uv run model-catalog search --model Qwen --context 32768 --json
 uv run model-catalog search --gpu "RTX PRO" --status expected_compatible
+uv run model-catalog stats --json
 uv run model-catalog export --format json --output /tmp/catalog.json
 uv run model-catalog new-recipe --model "Qwen/Qwen2.5-7B-Instruct@main" --output /tmp/recipe.yaml
 ```

@@ -28,7 +28,17 @@ def test_version(runner: Any, seed_catalog_path: Path) -> None:
 def test_help_lists_commands(runner: Any) -> None:
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
-    for command in ("list", "search", "show", "validate", "export", "index", "serve", "demo"):
+    for command in (
+        "list",
+        "search",
+        "show",
+        "validate",
+        "stats",
+        "export",
+        "index",
+        "serve",
+        "demo",
+    ):
         assert command in result.output
 
 

@@ -17,7 +17,7 @@ Do not open a public issue for a vulnerability that could expose secrets, allow
 unauthorized access, or enable code execution.
 
 - Prefer a private GitHub security advisory on the future repository
-  `oasabdul/inference-model-catalog` once it is published.
+  `oasabdul/Inference-Model-Catalog` once it is published.
 - If advisories are unavailable, contact the maintainer via GitHub `@oasabdul` and request
   a private channel.
 

@@ -46,8 +46,8 @@ skipped. The Makefile/CI selection deselects them entirely.
   corrupt/missing index errors, atomic rebuild.
 - **API** — health/ready, lists, model paths containing slash, recipe detail, 404/405/422
   envelopes, request ids, body limits, index mode, refusal to start on invalid catalogue.
-- **CLI** — list/search/show/validate/export/index/new-recipe/demo/version, JSON output,
-  error exits, environment variable selection, missing catalogue.
+- **CLI** — list/search/show/validate/stats/export/index/new-recipe/demo/version, JSON
+  output, error exits, environment variable selection, missing catalogue.
 - **Demo** — runs with `socket.create_connection` blocked; counts and summary.
 - **Loader** — duplicate keys, multiple documents, invalid root, missing/unknown kind,
   directory mismatch, hidden files, `.yml`.

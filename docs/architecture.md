@@ -106,6 +106,14 @@ Results are sorted by `(model_id, recipe_id)` and include model/runtime/hardware
 `measured_performance`, `estimated_performance`, and `performance_reference_count`.
 "Measured performance" is true only when a measured record has at least one numeric metric.
 
+## Statistics
+
+`stats.py` summarizes a validated catalogue without rebuilding indexes or querying the
+API. It reuses `Catalog.counts` for record totals, `Catalog.compatibility_counts` for
+validation statuses, and `search.result_for_recipe` for runtime/GPU/quantization
+distributions and measured-performance coverage. Performance references are counted by
+their `spec.measurement_type`. All distributions have deterministic key ordering.
+
 ## SQLite index
 
 `index.py` rebuilds a versioned database atomically. Schema version 1 has:

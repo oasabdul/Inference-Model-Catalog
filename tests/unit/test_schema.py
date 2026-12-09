@@ -142,6 +142,16 @@ def test_recipe_non_string_command_fails(make_recipe: Any) -> None:
     assert "schema_invalid_type" in _codes(RECIPE_KIND, record)
 
 
+def test_recipe_command_error_path_includes_array_index(make_recipe: Any) -> None:
+    record = make_recipe(command=["--tensor-parallel-size", 2])
+    violations = [
+        violation
+        for violation in iter_schema_errors(RECIPE_KIND, record)
+        if violation.validator == "type"
+    ]
+    assert [violation.path for violation in violations] == ["$.spec.command[1]"]
+
+
 def test_recipe_bad_env_key_fails(make_recipe: Any) -> None:
     record = make_recipe()
     record["spec"]["container"]["env"] = {"lower-case": "value"}

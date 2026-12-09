@@ -226,6 +226,24 @@ def test_index_corrupt_file_raises(tmp_path: Path) -> None:
         CatalogIndex(path).search(SearchFilters())
 
 
+def test_index_rejects_unsupported_schema_version(
+    seed_catalog: Catalog, tmp_path: Path
+) -> None:
+    path = tmp_path / "catalog.sqlite3"
+    build_index(seed_catalog, path)
+    connection = sqlite3.connect(path)
+    try:
+        connection.execute(
+            "UPDATE meta SET value = '999' WHERE key = 'schema_version'"
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    with pytest.raises(IndexFormatError, match="schema version"):
+        CatalogIndex(path).search(SearchFilters())
+
+
 def test_index_rebuild_is_atomic(seed_catalog: Catalog, tmp_path: Path) -> None:
     path = tmp_path / "catalog.sqlite3"
     build_index(seed_catalog, path)

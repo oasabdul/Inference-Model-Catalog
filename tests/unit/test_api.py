@@ -142,6 +142,15 @@ def test_search_invalid_gpu_count_uses_error_envelope(client: TestClient) -> Non
     assert response.json()["error"]["code"] == "invalid_request"
 
 
+def test_invalid_content_length_uses_error_envelope(client: TestClient) -> None:
+    response = client.get("/health", headers={"Content-Length": "not-a-number"})
+    assert response.status_code == 400
+    error = response.json()["error"]
+    assert error["code"] == "invalid_content_length"
+    assert error["message"] == "invalid Content-Length"
+    assert re.fullmatch(REQUEST_ID_RE, error["request_id"])
+
+
 def test_post_is_not_allowed(client: TestClient) -> None:
     response = client.post("/v1/models")
     assert response.status_code == 405

@@ -14,6 +14,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   counts and recipe measured-performance coverage. The command validates the catalogue
   first and emits deterministic text or JSON output.
 
+### Changed
+
+- Extended tests for uncovered error paths: stale SQLite index schema versions, invalid
+  `Content-Length` API requests, and schema violations whose paths include array indices.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

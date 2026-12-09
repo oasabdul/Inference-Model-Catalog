@@ -1,0 +1,132 @@
+name: Catalogue contribution
+description: Propose a model, deployment recipe, performance reference, or correction.
+title: "[catalogue]: "
+labels: ["recipe"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose catalogue data before or alongside a pull request.
+        Read `CONTRIBUTING.md` and `docs/contributing-recipes.md` first.
+
+        Compatibility claims are evidence-sensitive. `untested` is the honest default;
+        `expected_compatible` needs a rationale, and `confirmed_tested` needs reproducible
+        evidence. Do not paste secrets or private logs.
+
+  - type: dropdown
+    id: record_type
+    attributes:
+      label: Contribution type
+      options:
+        - New model record
+        - New deployment recipe
+        - New performance reference
+        - Correction to an existing record
+        - Documentation or schema change
+    validations:
+      required: true
+
+  - type: input
+    id: record_ids
+    attributes:
+      label: Record ids and files
+      description: Model id(s) with revision, recipe id, benchmark id, and planned file paths.
+      placeholder: Qwen/Qwen2.5-7B-Instruct@main; catalog/recipes/qwen2.5-7b-vllm-rtx-pro-6000.yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and rationale
+      description: What does this contribution add or correct, and what is the source?
+    validations:
+      required: true
+
+  - type: input
+    id: model_source
+    attributes:
+      label: Upstream model source
+      description: Public model card or repository URL, and the exact revision used.
+      placeholder: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+    validations:
+      required: false
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      description: Engine and exact version or container tag. Write "not applicable" for a model-only record.
+      placeholder: vllm 0.10.1
+    validations:
+      required: false
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: GPU vendor/model, GPU count, and memory per GPU.
+      placeholder: NVIDIA RTX PRO 6000 Blackwell, 1 GPU, 96 GB
+    validations:
+      required: false
+
+  - type: input
+    id: deployment
+    attributes:
+      label: Deployment shape
+      description: Quantization, tensor/pipeline parallelism, and maximum model length.
+      placeholder: bf16, TP=1, PP=1, max_model_len=32768
+    validations:
+      required: false
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Proposed validation status
+      description: Choose the weakest status that the evidence supports.
+      options:
+        - untested
+        - expected_compatible
+        - confirmed_tested
+        - known_incompatible
+        - not applicable (model or benchmark only)
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and limitations
+      description: |
+        For `confirmed_tested`, provide a reproducible run log or procedure, including
+        model revision, runtime/container version, GPU model/count, quantization,
+        command, startup result, and at least one successful request. For
+        `expected_compatible`, explain the published support and sizing rationale.
+        State what was not verified.
+    validations:
+      required: false
+
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance data (only if real)
+      description: |
+        Describe `measurement_type`, conditions, workload, metrics, and a source.
+        Leave blank when there is no defensible measurement. Do not estimate unless the
+        record is `estimated` with explicit assumptions; use `null` for unknown metrics.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Contribution checklist
+      options:
+        - label: I ran `uv run model-catalog validate` and it passes.
+          required: true
+        - label: I did not invent compatibility, evidence, or measured performance.
+          required: true
+        - label: I removed secrets, credentials, and private data.
+          required: true
+        - label: I read the recipe contribution and validation-status documentation.
+          required: true

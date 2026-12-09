@@ -26,6 +26,21 @@ uv run model-catalog demo
 
 No GPU, network, model download, or external service is required for the default suite.
 
+### Optional git hooks
+
+The repository ships a [pre-commit](https://pre-commit.com/) configuration that runs
+Ruff linting and formatting on staged Python files. Install the hook after setting up the
+virtual environment:
+
+```bash
+uvx pre-commit install
+uvx pre-commit run --all-files
+```
+
+The hook versions are pinned in `.pre-commit-config.yaml`; `uvx pre-commit autoupdate`
+updates them. Pre-commit is a convenience, not a dependency of the package. CI remains
+authoritative and runs the full lint, type check, test, validation, and build sequence.
+
 ## Recipe contribution workflow
 
 The detailed workflow is in

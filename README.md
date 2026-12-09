@@ -277,8 +277,9 @@ literal credential-like environment values fail validation. See
 
 Add YAML records, run validation, and open a pull request. `confirmed_tested` requires
 reproducible evidence and maintainer review. `new-recipe` creates a schema-valid untested
-template. See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[docs/contributing-recipes.md](docs/contributing-recipes.md).
+template. See [CONTRIBUTING.md](CONTRIBUTING.md),
+[docs/contributing-recipes.md](docs/contributing-recipes.md), and
+[docs/roadmap.md](docs/roadmap.md) for current priorities.
 
 ## Licence
 

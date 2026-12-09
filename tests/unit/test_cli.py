@@ -10,6 +10,11 @@ from typing import Any
 import yaml
 
 from inference_model_catalog.cli import app
+from inference_model_catalog.constants import (
+    QUANTIZATION_VALUES,
+    RUNTIME_ENGINE_VALUES,
+    VALIDATION_STATUS_VALUES,
+)
 from inference_model_catalog.schema import validate_instance
 
 
@@ -78,6 +83,19 @@ def test_search_json(runner: Any, seed_catalog_path: Path) -> None:
     assert payload["count"] == 1
     assert payload["items"][0]["recipe_id"] == "qwen2.5-coder-7b-sglang-2x-rtx-4090"
     assert payload["filters"]["runtime"] == "sglang"
+
+
+def test_search_help_lists_allowed_filter_values(runner: Any) -> None:
+    result = runner.invoke(app, ["search", "--help"])
+    assert result.exit_code == 0
+    for value in (
+        *RUNTIME_ENGINE_VALUES,
+        *QUANTIZATION_VALUES,
+        *VALIDATION_STATUS_VALUES,
+    ):
+        assert value in result.output
+    assert "Case-insensitive substring" in result.output
+    assert "deployment.max_model_len" in result.output
 
 
 def test_search_no_results(runner: Any, seed_catalog_path: Path) -> None:

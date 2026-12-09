@@ -214,15 +214,36 @@ def list_command(
 @app.command("search")
 def search_command(
     ctx: typer.Context,
-    model: str | None = typer.Option(None, "--model", help="Substring of model id or name."),
-    gpu: str | None = typer.Option(None, "--gpu", help="Substring of GPU model."),
-    gpu_count: int | None = typer.Option(None, "--gpu-count", min=1, help="Exact GPU count."),
-    runtime: str | None = typer.Option(None, "--runtime", help="Runtime engine."),
-    quantization: str | None = typer.Option(None, "--quantization", help="Quantization."),
-    context: int | None = typer.Option(
-        None, "--context", min=1, help="Minimum deployment max_model_len."
+    model: str | None = typer.Option(
+        None,
+        "--model",
+        help="Case-insensitive substring of model id, model name, or publisher.",
     ),
-    status: str | None = typer.Option(None, "--status", help="Validation status."),
+    gpu: str | None = typer.Option(
+        None, "--gpu", help="Case-insensitive substring of the GPU model."
+    ),
+    gpu_count: int | None = typer.Option(None, "--gpu-count", min=1, help="Exact GPU count."),
+    runtime: str | None = typer.Option(
+        None,
+        "--runtime",
+        help=f"Runtime engine: {', '.join(RUNTIME_ENGINE_VALUES)}.",
+    ),
+    quantization: str | None = typer.Option(
+        None,
+        "--quantization",
+        help=f"Quantization: {', '.join(QUANTIZATION_VALUES)}.",
+    ),
+    context: int | None = typer.Option(
+        None,
+        "--context",
+        min=1,
+        help="Only recipes whose deployment.max_model_len is at least this value.",
+    ),
+    status: str | None = typer.Option(
+        None,
+        "--status",
+        help=f"Validation status: {', '.join(VALIDATION_STATUS_VALUES)}.",
+    ),
     json_output: bool = typer.Option(False, "--json", help="Print machine-readable JSON."),
 ) -> None:
     """Search recipes by model, hardware, runtime, quantization, context, or status."""

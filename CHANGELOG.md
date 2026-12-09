@@ -18,6 +18,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Extended tests for uncovered error paths: stale SQLite index schema versions, invalid
   `Content-Length` API requests, and schema violations whose paths include array indices.
+- Clarified `model-catalog search --help` with the allowed runtime, quantization, and
+  validation-status values and the exact matching semantics of text and context filters.
 
 ## [0.1.0] - 2026-11-28
 

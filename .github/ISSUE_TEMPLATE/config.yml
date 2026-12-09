@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/oasabdul/Inference-Model-Catalog/security/policy
+    about: Report security issues privately; do not open a public issue.
+  - name: Troubleshooting guide
+    url: https://github.com/oasabdul/Inference-Model-Catalog/blob/main/docs/troubleshooting.md
+    about: Check catalogue, search, index, and API problems before filing a bug.
+  - name: Recipe contribution guide
+    url: https://github.com/oasabdul/Inference-Model-Catalog/blob/main/docs/contributing-recipes.md
+    about: Read the evidence and validation requirements for recipe submissions.

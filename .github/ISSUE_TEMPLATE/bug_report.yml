@@ -1,0 +1,98 @@
+name: Bug report
+description: Report a reproducible problem with the CLI, API, validation, search, index, or docs.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please keep reports reproducible and remove
+        credentials, private hostnames, prompts, and model data before submitting.
+
+        This project does not execute deployment recipes. Problems with a runtime,
+        container image, driver, or model weights belong in the upstream project.
+        For security issues, use the private process in `SECURITY.md` instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: Catalogue version
+      description: Output of `uv run model-catalog version`, or the commit SHA.
+      placeholder: model-catalog 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and install method.
+      placeholder: macOS 15, Python 3.12, `uv pip install -e '.[dev]'`
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - HTTP API
+        - Schema or validation
+        - Search or SQLite index
+        - Export or recipe template
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command or request
+      description: The exact command, or the HTTP request and body, that reproduces the problem.
+      render: shell
+      placeholder: |
+        uv run model-catalog search --gpu RTX --status expected_compatible --json
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the full error output or traceback. Redact secrets and private data.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Catalogue validation output
+      description: |
+        If the problem involves catalogue data, paste the output of
+        `uv run model-catalog validate --json`. Remove any private paths first.
+      render: json
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and documentation before opening this report.
+          required: true
+        - label: I removed secrets, credentials, and private data from this report.
+          required: true
+        - label: This is not a security vulnerability (those follow `SECURITY.md`).
+          required: true

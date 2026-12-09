@@ -261,7 +261,9 @@ to invented numbers. See [docs/validation-status.md](docs/validation-status.md).
   omit `--database` to use in-memory search.
 - **Port already in use** — choose `--port` or set `CATALOG_PORT`.
 
-See [docs/troubleshooting.md](docs/troubleshooting.md).
+See [docs/troubleshooting.md](docs/troubleshooting.md) for operational errors and
+[docs/faq.md](docs/faq.md) for questions about scope, compatibility status, and
+contributing.
 
 ## Security
 

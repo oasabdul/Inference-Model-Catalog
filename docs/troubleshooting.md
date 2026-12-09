@@ -1,5 +1,7 @@
 # Troubleshooting
 
+For conceptual questions about recipes, statuses, and contributing, see [faq.md](faq.md).
+
 ## Catalogue path problems
 
 **`catalogue directory does not exist`**
